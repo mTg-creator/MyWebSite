@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Акции компаний</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+    <script src="script.js" defer></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            color: #1e293b;
+            background: #f1f5f9;
+        }
+
+        h1 {
+            margin: 0 0 24px;
+            text-align: center;
+        }
+
+        main {
+            display: flex;
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .chart-panel,
+        .company-panel {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .chart-panel {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .company-panel {
+            width: 320px;
+        }
+
+        h2 {
+            margin: 0 0 16px;
+            font-size: 20px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 400px;
+        }
+
+        #chart-message {
+            min-height: 24px;
+            color: #64748b;
+        }
+
+        #company-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .company-button {
+            width: 100%;
+            padding: 14px;
+            text-align: left;
+            color: #1e293b;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .company-button:hover,
+        .company-button.active {
+            background: #eff6ff;
+            border-color: #3b82f6;
+        }
+
+        .company-button strong,
+        .company-button span {
+            display: block;
+        }
+
+        .company-button span {
+            margin-top: 6px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        @media (max-width: 800px) {
+            main {
+                flex-direction: column;
+            }
+
+            .company-panel {
+                width: 100%;
+            }
+
+            .chart-container {
+                height: 320px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Акции компаний Московской биржи</h1>
+
+    <main>
+        <section class="chart-panel">
+            <h2 id="chart-title">График цен</h2>
+            <p id="chart-message" aria-live="polite">Выберите компанию справа.</p>
+            <div class="chart-container">
+                <canvas id="price-chart"></canvas>
+            </div>
+        </section>
+
+        <section class="company-panel">
+            <h2>Компании</h2>
+            <div id="company-list"></div>
+        </section>
+    </main>
+</body>
+</html>
