@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Мои финансы — Вариант 3</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f2f4f8; margin: 0; padding: 20px; }
+  .container { max-width: 900px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+  h1 { margin-top: 0; }
+  .filters { display: flex; gap: 15px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 20px; }
+  .filters label { display: flex; flex-direction: column; font-size: 13px; color: #555; gap: 4px; }
+  select, input, button { padding: 6px 10px; font-size: 14px; }
+  button { cursor: pointer; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid #e3e3e3; text-align: left; }
+  th { background: #f7f7f7; }
+  th.sortable { cursor: pointer; user-select: none; }
+  td.amount, th.amount { text-align: right; }
+  .income { color: #1a9a3a; }
+  .expense { color: #d62d2d; }
+  .summary { display: flex; gap: 30px; margin-top: 20px; font-size: 16px; flex-wrap: wrap; }
+  .summary div { display: flex; flex-direction: column; }
+  .summary span.label { font-size: 12px; color: #777; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>💰 Мои финансы — Вариант 3</h1>
+
+  <div class="filters">
+    <label>Тип
+      <select id="fType">
+        <option value="all">Все</option>
+        <option value="income">Доход</option>
+        <option value="expense">Расход</option>
+      </select>
+    </label>
+    <label>Категория
+      <select id="fCategory"><option value="all">Все</option></select>
+    </label>
+    <label>Дата от <input type="date" id="fFrom"></label>
+    <label>Дата до <input type="date" id="fTo"></label>
+    <button id="btnReset">Сбросить</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Дата</th>
+        <th>Тип</th>
+        <th>Категория</th>
+        <th>Описание</th>
+        <th class="amount sortable" id="thAmount">Сумма <span id="sortArrow">▲</span></th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <div class="summary">
+    <div><span class="label">Доходы</span><b id="sIncome" class="income">0</b></div>
+    <div><span class="label">Расходы</span><b id="sExpense" class="expense">0</b></div>
+    <div><span class="label">Баланс</span><b id="sBalance">0</b></div>
+    <div><span class="label">Количество операций</span><b id="sCount">0</b></div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
