@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рисовалка на Canvas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            background-color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .tool {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        button {
+            padding: 8px 14px;
+            border: 1px solid #ccc;
+            background-color: #ffffff;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background-color: #f0f0f0;
+        }
+
+        .tool-btn.active {
+            background-color: #007bff;
+            color: #ffffff;
+            border-color: #007bff;
+        }
+
+        .btn-clear {
+            background-color: #dc3545;
+            color: #ffffff;
+            border-color: #dc3545;
+        }
+
+        .btn-clear:hover {
+            background-color: #c82333;
+        }
+
+        .btn-save {
+            background-color: #28a745;
+            color: #ffffff;
+            border-color: #28a745;
+        }
+
+        .btn-save:hover {
+            background-color: #218838;
+        }
+
+        .canvas-wrapper {
+            background-color: #ffffff;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            line-height: 0;
+        }
+
+        canvas {
+            cursor: crosshair;
+        }
+    </style>
+</head>
+<body>
+    <div class="toolbar">
+        <div class="tool">
+            <label for="colorPicker">Цвет:</label>
+            <input type="color" id="colorPicker" value="#000000">
+        </div>
+        <div class="tool">
+            <label for="thickness">Толщина:</label>
+            <input type="range" id="thickness" min="1" max="30" value="3">
+            <span class="thickness-value" id="thicknessValue">3</span>
+        </div>
+        <div class="tool">
+            <button class="tool-btn active" data-tool="brush">Кисть</button>
+            <button class="tool-btn" data-tool="eraser">Ластик</button>
+            <button class="tool-btn" data-tool="rect">Прямоугольник</button>
+            <button class="tool-btn" data-tool="circle">Круг</button>
+        </div>
+        <button class="btn-clear" id="clearBtn">Очистить</button>
+        <button class="btn-save" id="saveBtn">Сохранить</button>
+    </div>
+
+    <div class="canvas-wrapper">
+        <canvas id="canvas" width="800" height="500"></canvas>
+    </div>
+    <script src="script.js"> </script>
+</body>
+</html>
