@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Таймер</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        main {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .clock {
+            font-size: 56px;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            background-color: #3b78d8;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #285fae;
+        }
+
+        .countdown {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal {
+            width: 320px;
+            padding: 30px;
+            border-radius: 8px;
+            background-color: white;
+            text-align: center;
+        }
+
+        .modal h2 {
+            margin-top: 0;
+        }
+
+        .modal label {
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .modal input {
+            width: 100%;
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .cancel {
+            background-color: #777;
+        }
+
+        .cancel:hover {
+            background-color: #555;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <div id="clock" class="clock">00:00:00</div>
+        <button id="openButton" type="button">УСТАНОВИТЬ ТАЙМЕР</button>
+        <div id="countdown" class="countdown hidden"></div>
+    </main>
+
+    <div id="overlay" class="overlay hidden">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <h2 id="modalTitle">Установка таймера</h2>
+            <label for="secondsInput">Введите время в секундах от 0 до 9999</label>
+            <input id="secondsInput" type="text" inputmode="numeric" maxlength="4">
+            <div class="modal-buttons">
+                <button id="startButton" type="button">СТАРТ</button>
+                <button id="cancelButton" class="cancel" type="button">ОТМЕНА</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
