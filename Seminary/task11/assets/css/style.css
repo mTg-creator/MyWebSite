@@ -1,0 +1,136 @@
+/* Сброс базовых отступов */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Общий фон и шрифт */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f6fb;
+    color: #23374d;
+    line-height: 1.6;
+    padding: 14px;
+}
+
+/* Общий контейнер */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Шапка */
+.site-header {
+    background: #214f78;
+    color: white;
+    border-radius: 10px;
+    padding: 18px 18px 16px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    margin-bottom: 16px;
+}
+
+.site-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.site-title .icon {
+    margin-right: 8px;
+}
+
+/* Меню */
+.nav {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 12px;
+}
+
+.nav a {
+    color: #cfe4f7;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.nav a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* Блок счетчика */
+.visit-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.12);
+    color: #e8f3ff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+/* Основная карточка */
+.card {
+    background: white;
+    border-radius: 10px;
+    padding: 26px 18px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    margin-bottom: 20px;
+}
+
+.card h1,
+.card h2 {
+    color: #1f4f79;
+    margin-bottom: 16px;
+}
+
+.card p {
+    margin-bottom: 14px;
+}
+
+ul,
+ol {
+    padding-left: 32px;
+    margin-top: 8px;
+}
+
+li {
+    margin-bottom: 6px;
+}
+
+/* Красивый code */
+code {
+    background: #eef4fb;
+    color: #355d84;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 0.95em;
+}
+
+/* Footer */
+.site-footer {
+    text-align: center;
+    color: #6b7280;
+    font-size: 14px;
+    border-top: 1px solid #d6dee8;
+    padding-top: 16px;
+}
+
+.footer-date {
+    margin-top: 4px;
+}
+
+/* Небольшая адаптивность */
+@media (max-width: 600px) {
+    .site-title {
+        font-size: 20px;
+    }
+
+    .nav {
+        flex-wrap: wrap;
+    }
+
+    .card {
+        padding: 20px 14px;
+    }
+}
